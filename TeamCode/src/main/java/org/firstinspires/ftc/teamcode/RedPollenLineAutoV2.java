@@ -19,6 +19,7 @@ import com.pedropathing.paths.interpolator.Interpolator;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -36,13 +37,19 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private Servo flowerBarRight;
     private Servo flowerBarLeft;
 
-    final double ServoPosClosed = 0.5;
+    final double ServoPosClosed = 0.4;
     final double ServoPosOpen = 0;
 
-    final double ServoPosUp = 0; // TODO Values for bar
-    final double ServoPosDown = 0.7; // TODO Values for bar
+    final double Servo = 0; // TODO Values for bar
+    final double ServoUpRight = 0.85;
+    final double ServoUpLeft = 0.15;
+    final double ServoDownLeft = 0.68;
+    final double ServoDownRight = 0.32;
 
-    final double flyWheelPower = -0.86; // Perfect, don't change
+    final int LanchVeloFirst = 1700; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloSecond = 1900; // This is the velocity of which you want the balls to shoot at
+
+    final double flyWheelPower = -0.88; // Perfect, don't change
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -55,7 +62,7 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private final Pose moveToPollenSegment2Start = poseFactory.of(26.5, 7.9, 180);
     private final Pose moveToPollenSegment2End = poseFactory.of(26.5, 7.9, 180);
     private final Pose collectPollenStart = poseFactory.of(26.5, 7.9, 180);
-    private final Pose collectPollen = poseFactory.of(11, 7.9, 180);
+    private final Pose collectPollen = poseFactory.of(8, 7.9, 180);
     private final Pose moveToOtherSideAndShoot = poseFactory.of(57.5, 114, 270);
     private final Pose moveToOtherSideAndShootControl1 = poseFactory.of(56.858, 46.7501, 0);
     private final Pose moveToOtherSideAndShootControl2 = poseFactory.of(5, 114, 0);
@@ -68,13 +75,13 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private final Pose collectFlowerSegment1Start = poseFactory.of(46.6, 130.5, 270);
     private final Pose collectFlowerSegment1End = poseFactory.of(46.6, 130.5, 90);
     private final Pose collectFlowerSegment2Start = poseFactory.of(46.6, 130.5, 90);
-    private final Pose collectFlowerSegment2End = poseFactory.of(46.6, 130.5, 90);
+    private final Pose collectFlowerSegment2End = poseFactory.of(45.6, 130.5, 90);
     private final Pose walkUpAndShoot_2 = poseFactory.of(57.5, 114, 270);
     private final Pose walkUpAndShoot_2Control1 = poseFactory.of(46.6, 114, 0);
     private final Pose walkUpAndShoot_2Segment1Start = poseFactory.of(57.5, 114, 90);
     private final Pose walkUpAndShoot_2Segment1End = poseFactory.of(57.5, 114, 90);
     private final Pose walkUpAndShoot_2Segment2Start = poseFactory.of(57.5, 114, 90);
-    private final Pose walkUpAndShoot_2Segment2End = poseFactory.of(57.5, 114, 270);
+    private final Pose walkUpAndShoot_2Segment2End = poseFactory.of(57.5, 110, 270);
     private final Pose park = poseFactory.of(7.9, 123, 270);
     private final Pose parkControl1 = poseFactory.of(35.3822, 129.3828, 0);
 
@@ -82,22 +89,26 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
             revUp(),
+            raiseFlowerBar(),
             follow(follower, walkUpAndShoot()),
             waitMs(3000),
             shootProcess(),
             follow(follower, moveToPollen()),
             intakeOn(),
+            revUp2(),
             follow(follower, collectPollen()),
+            waitMs(500),
             intakeOff(),
-            revUp(),
+            revUp2(),
             follow(follower, moveToOtherSideAndShoot()),
             shootProcess(),
             lowerFlowerBar(),
             intakeOn(),
             follow(follower, collectFlower()),
-            waitMs(750),
+            waitMs(1000),
             intakeOff(),
-            revUp(),
+            revUp3(),
+            waitMs(1000),
             follow(follower, walkUpAndShoot_2()),
             shootProcess(),
             raiseFlowerBar(),
@@ -181,7 +192,7 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
                 waitMs(3000),
                 // Stop shooting
                 instant(() -> {
-                    flyWheel.setPower(0);
+                    flyWheel.setPower(1);
                     midIntake.setPower(0);
                     mainIntake.setPower(0);
                     stopper.setPosition(ServoPosClosed);
@@ -192,9 +203,47 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private Command revUp() {
         return sequential (
                 instant(() -> {
-                    flyWheel.setPower(flyWheelPower);
-                    midIntake.setPower(-1.0);
-                    mainIntake.setPower(-1.0);
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloFirst);
+             //       flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command revUp3() {
+        return sequential (
+                instant(() -> {
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloFirst);
+                    //       flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command revUp2() {
+        return sequential (
+                instant(() -> {
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloSecond);
+                    waitMs(1000);
+                    //       flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
                     stopper.setPosition(ServoPosClosed);
                 })
         );
@@ -203,8 +252,8 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private Command intakeOn() {
         return sequential (
                 instant(() -> {
-                    midIntake.setPower(-1.0);
-                    mainIntake.setPower(-1.0);
+                    midIntake.setPower(1.0);
+                    mainIntake.setPower(1.0);
                     stopper.setPosition(ServoPosClosed);
                 })
         );
@@ -222,8 +271,8 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private Command raiseFlowerBar() {
         return sequential(
                 instant(() -> {
-                    flowerBarRight.setPosition(ServoPosUp);
-                    flowerBarLeft.setPosition(ServoPosUp);
+                    flowerBarRight.setPosition(ServoUpRight);
+                    flowerBarLeft.setPosition(ServoUpLeft);
                })
         );
     }
@@ -231,8 +280,8 @@ public class RedPollenLineAutoV2 extends LinearOpMode {
     private Command lowerFlowerBar() {
         return sequential (
                 instant(() -> {
-                    flowerBarRight.setPosition(ServoPosDown);
-                    flowerBarLeft.setPosition(ServoPosDown);
+                    flowerBarRight.setPosition(ServoDownRight);
+                    flowerBarLeft.setPosition(ServoDownLeft);
                 })
         );
     }
