@@ -104,7 +104,7 @@ public class RedSideAutoV4 extends LinearOpMode {
                     flyWheel.setPower(1.0);
                     flyWheel.setVelocity(LanchVeloFirst);
                     waitMs(500);
-                    //       flyWheel.setPower(flyWheelPower);
+                    //       TODO this has been commented out forever, do we need this?    flyWheel.setPower(flyWheelPower);
                     midIntake.setPower(1);
                     mainIntake.setPower(1);
                     stopper.setPosition(ServoPosClosed);
@@ -120,7 +120,7 @@ public class RedSideAutoV4 extends LinearOpMode {
                     midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                     flyWheel.setPower(1.0);
                     flyWheel.setVelocity(LanchVeloThird);
-                    //       flyWheel.setPower(flyWheelPower);
+                    //       TODO this has been commented out forever, do we need this? flyWheel.setPower(flyWheelPower);
                     midIntake.setPower(1);
                     mainIntake.setPower(1);
                     stopper.setPosition(ServoPosClosed);
