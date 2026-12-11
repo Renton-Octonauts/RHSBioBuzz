@@ -15,8 +15,8 @@ import com.pedropathing.paths.Path;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp (name = "MainBotTest07, group = "Linear OpMode")
-public class MainBotTest07 extends LinearOpMode {
+@TeleOp (name = "MainBotTest06", group = "Linear OpMode")
+public class MainBotTest06 extends LinearOpMode {
 
     private Follower follower;
 
@@ -43,30 +43,22 @@ public class MainBotTest07 extends LinearOpMode {
     private final Pose startPos = poseFactory.of(7.9, 123, 270);
 
     public Path topRightPath() {
-        Pose start = (follower != null)
-                ? poseFactory.of(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()))
-                : startPos;
+        Pose start = (follower != null) ? follower.pose() : startPos;
         return Paths.line(start, bluePosTopRight).linear(start, bluePosTopRight);
     }
 
     public Path bottomRightPath() {
-        Pose start = (follower != null)
-                ? poseFactory.of(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()))
-                : startPos;
+        Pose start = (follower != null) ? follower.pose() : startPos;
         return Paths.line(start, bluePosBottomRight).linear(start, bluePosBottomRight);
     }
 
     public Path topLeftPath() {
-        Pose start = (follower != null)
-                ? poseFactory.of(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()))
-                : startPos;
+        Pose start = (follower != null) ? follower.pose() : startPos;
         return Paths.line(start, redPosTopLeft).linear(start, redPosTopLeft);
     }
 
     public Path bottomLeftPath() {
-        Pose start = (follower != null)
-                ? poseFactory.of(follower.pose().x(), follower.pose().y(), Math.toDegrees(follower.pose().heading()))
-                : startPos;
+        Pose start = (follower != null) ? follower.pose() : startPos;
         return Paths.line(start, redPosBottomLeft).linear(start, redPosBottomLeft);
     }
 
@@ -151,6 +143,12 @@ public class MainBotTest07 extends LinearOpMode {
         frontRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        // Set brake mode so motors stop immediately on zero power
+        frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
         flyWheel = hardwareMap.get(DcMotorEx.class, "flyWheel");
         stopper = hardwareMap.get(Servo.class, "stopper");
         midIntake = hardwareMap.get(DcMotorEx.class, "midIntake");
@@ -163,6 +161,7 @@ public class MainBotTest07 extends LinearOpMode {
         mainIntake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 
         follower = Constants.create(hardwareMap);
+        follower.holdEnd.set(true); // Delete this if this doesnt work
         follower.setPose(startPos);
 
         if (follower != null) {
@@ -212,6 +211,7 @@ public class MainBotTest07 extends LinearOpMode {
                 telemetry.addLine("A button - bar Up ");
                 telemetry.addLine("B button - barDown");
                 telemetry.addLine("X button - autoSnap Nearest");
+                telemetry.addLine("Test TeleOp Snap 01");
 
                 if (follower != null) {
                     telemetry.addData("x", follower.pose().x());
