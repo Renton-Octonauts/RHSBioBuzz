@@ -55,14 +55,14 @@ public class RedSideAutoV5 extends LinearOpMode {
     private final Pose gotopollenlineStart = poseFactory.of(58.75, 19.75, 90);
     private final Pose gotopollenline = poseFactory.of(22.75, 7.75, 180);
     private final Pose gotopollenlineControl1 = poseFactory.of(39.7109, 22.8052, 0);
-    private final Pose grabPollen = poseFactory.of(7.75, 7.75, -180);
-    private final Pose goupandshootStart = poseFactory.of(7.75, 7.75, -180);
+    private final Pose grabPollen = poseFactory.of(9, 7.75, -180); // Ramming wall issues, fix from here
+    private final Pose goupandshootStart = poseFactory.of(9, 7.75, -180); // Ramming wall issues, fix from here
     private final Pose goupandshoot = poseFactory.of(58.75, 19.75, 90);
     private final Pose gotoFlowerStart = poseFactory.of(58.75, 19.75, 90);
     private final Pose gotoFlower = poseFactory.of(23, 46.75, -180);
     private final Pose gotoFlowerControl1 = poseFactory.of(26.75, 29.75, 0);
-    private final Pose grabFlower = poseFactory.of(8.75, 46.75, 180);
-    private final Pose backupFromFlowerStart = poseFactory.of(8.75, 46.75, 180);
+    private final Pose grabFlower = poseFactory.of(9, 46.75, 180); // Ramming wall issues, fix from here
+    private final Pose backupFromFlowerStart = poseFactory.of(9, 46.75, 180); // Ramming wall issues, fix from here
     private final Pose backupFromFlower = poseFactory.of(23, 46.75, 180);
     private final Pose moveUpStart = poseFactory.of(23, 46.75, 180);
     private final Pose moveUp = poseFactory.of(25.75, 102.75, 0);
@@ -199,8 +199,9 @@ public class RedSideAutoV5 extends LinearOpMode {
                 follow(follower, grabPollen()),
                 revUp2(),
                 waitMs(1000),
+                intakeOff(),
 
-                follow(follower, goupandshoot()),
+                follow(follower, goupandshoot()), // Reassurance shot (shoot twice)
                 waitMs(1000),
                 shootProcess(),
 
@@ -211,6 +212,7 @@ public class RedSideAutoV5 extends LinearOpMode {
                 follow(follower, grabFlower()),
                 waitMs(1000),
                 follow(follower, backupFromFlower()),
+                intakeOff(),
                 raiseFlowerBar(),
 
                 revUp2(),
@@ -221,9 +223,21 @@ public class RedSideAutoV5 extends LinearOpMode {
                 shootProcess(),
 
                 follow(follower, rotateandMovetoFlower()),
+                lowerFlowerBar(),
+                intakeOn(),
+
                 follow(follower, grabFlower_2()),
+                waitMs(1000),
                 follow(follower, moveAwayFromFlower()),
+                intakeOff(),
+                raiseFlowerBar(),
+
+                revUp2(),
                 follow(follower, snaptoHiveandShootpt2()),
+                waitMs(1000),
+                shootProcess(),
+                lowerFlowerBar(),
+
                 follow(follower, park())
         );
     }

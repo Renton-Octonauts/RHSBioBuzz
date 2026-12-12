@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 // Height Without flower bar 16 inch
 // width 16.5 inch
 
-@TeleOp (name = "MainBotTest08", group = "Linear OpMode")
+@TeleOp (name = "MainBotTest08 Red", group = "Linear OpMode")
 public class MainBotTest08 extends LinearOpMode {
 
     // Auto Follower
@@ -209,8 +209,8 @@ public class MainBotTest08 extends LinearOpMode {
 
         boolean ServoOpen = false;
         boolean barUp = true;
-        double ServoPosClosed = 0.4; // TODO: Change this to not be against wheel
-        double ServoPosOpen = 0;
+        double ServoPosClosed = 0.4; // TODO: Change this to not be against wheel, og 0.4
+        double ServoPosOpen = 0; // og 0
         int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
@@ -288,6 +288,7 @@ public class MainBotTest08 extends LinearOpMode {
                 telemetry.addLine("Test TeleOp Snap 01");
                 telemetry.addData("Bot is under the Hive", underHiveCheck());
                 telemetry.addData("Bot is beside the Hive", besideHiveCheck());
+                telemetry.update();
 
                 midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                 mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -383,23 +384,26 @@ public class MainBotTest08 extends LinearOpMode {
                 }
 
                 if (gamepad1.a) {
-                    if (barUp = true) {
                         flowerBarLeft.setPosition(servoDownLeft);
                         flowerBarRight.setPosition(servoDownRight);
 
-                    } else {
-                        barUp = false;
+                    }
+
+                    if (gamepad1.b) {
                         flowerBarLeft.setPosition(servoUpLeft);
                         flowerBarRight.setPosition(servoUpRight);
                     }
 
-                }
-
-                if (ServoOpen) {
+                if (ServoOpen == true) {
                     stopper.setPosition(ServoPosOpen);
-                } else {
+                }
+                if (ServoOpen == false){
                     stopper.setPosition(ServoPosClosed);
                 }
+
+                }
+
+
 
                 telemetry.addData("Servo Position", stopper.getPosition());
                 if (stopper.getPosition() == ServoPosClosed) {
@@ -412,4 +416,3 @@ public class MainBotTest08 extends LinearOpMode {
             }
         }
     }
-}
