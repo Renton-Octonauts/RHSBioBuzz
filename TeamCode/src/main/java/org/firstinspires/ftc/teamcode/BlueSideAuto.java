@@ -26,19 +26,19 @@ public class BlueSideAuto extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(82.75, 133.75, -90);
-    private final Pose goUpShoot = poseFactory.of(82.75, 123.75, -90);
-    private final Pose point2Start = poseFactory.of(82.75, 123.75, -90);
+    private final Pose goUpShoot = poseFactory.of(82.75, 120.75, -90);
+    private final Pose point2Start = poseFactory.of(82.75, 120.75, -90);
     private final Pose point2 = poseFactory.of(113.75, 133.75, 0);
     private final Pose point2Control1 = poseFactory.of(99.75, 130.75, 0);
-    private final Pose point3 = poseFactory.of(134.75, 133.75, 0);
-    private final Pose point4Start = poseFactory.of(134.75, 133.75, 0);
-    private final Pose point4 = poseFactory.of(82.75, 123.75, -90);
-    private final Pose point5Start = poseFactory.of(82.75, 123.75, -90);
+    private final Pose point3 = poseFactory.of(133.75, 133.75, 0);
+    private final Pose point4Start = poseFactory.of(133.75, 133.75, 0);
+    private final Pose point4 = poseFactory.of(82.75, 120.75, -90);
+    private final Pose point5Start = poseFactory.of(82.75, 120.75, -90);
     private final Pose point5 = poseFactory.of(122.75, 93.75, 0);
-    private final Pose point6 = poseFactory.of(130.75, 93.75, 0);
+    private final Pose point6 = poseFactory.of(129.75, 93.75, 0);
     private final Pose point7 = poseFactory.of(122.75, 93.75, 0);
     private final Pose point8Start = poseFactory.of(122.75, 93.75, 0);
-    private final Pose point8 = poseFactory.of(82.75, 16.75, 90);
+    private final Pose point8 = poseFactory.of(82.75, 19.75, 90);
     private final Pose point8Control1 = poseFactory.of(124.75, 17.75, 0);
     private final Pose point9 = poseFactory.of(94.75, 16.75, -90);
     private final Pose point10Start = poseFactory.of(94.75, 16.75, -90);
@@ -46,7 +46,7 @@ public class BlueSideAuto extends LinearOpMode {
     private final Pose point11Start = poseFactory.of(94.75, 10.75, -90);
     private final Pose point11 = poseFactory.of(94.75, 19.75, -90);
     private final Pose point12Start = poseFactory.of(94.75, 19.75, 0);
-    private final Pose point12 = poseFactory.of(82.75, 16.75, 90);
+    private final Pose point12 = poseFactory.of(82.75, 19.75, 90);
     private final Pose point13 = poseFactory.of(132.75, 21.75, 90);
 
     // Autonomous routine
