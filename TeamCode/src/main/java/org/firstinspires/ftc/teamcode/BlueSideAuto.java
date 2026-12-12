@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -16,55 +15,228 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
+
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+@Autonomous(name = "Blue Side Auto", group = "Autonomous")
 public class BlueSideAuto extends LinearOpMode {
 
     private Follower follower;
 
+    private DcMotorEx flyWheel;
+    private DcMotorEx midIntake;
+    private DcMotorEx mainIntake;
+    private Servo stopper;
+    private Servo flowerBarRight;
+    private Servo flowerBarLeft;
+
+    final double ServoPosClosed = 0.4;
+    final double ServoPosOpen = 0;
+
+    final double Servo = 0; // TODO Values for bar
+    final double ServoUpRight = 0.85;
+    final double ServoUpLeft = 0.15;
+    final double ServoDownLeft = 0.66;
+    final double ServoDownRight = 0.34;
+
+    final int LanchVeloFirst = 1380; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloSecond = 1260; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloThird = 1260;
+
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(82.75, 133.75, -90);
-    private final Pose goUpShoot = poseFactory.of(82.75, 120.75, -90);
-    private final Pose point2Start = poseFactory.of(82.75, 120.75, -90);
-    private final Pose point2 = poseFactory.of(113.75, 133.75, 0);
-    private final Pose point2Control1 = poseFactory.of(99.75, 130.75, 0);
-    private final Pose point3 = poseFactory.of(133.75, 133.75, 0);
-    private final Pose point4Start = poseFactory.of(133.75, 133.75, 0);
-    private final Pose point4 = poseFactory.of(82.75, 120.75, -90);
-    private final Pose point5Start = poseFactory.of(82.75, 120.75, -90);
-    private final Pose point5 = poseFactory.of(122.75, 93.75, 0);
-    private final Pose point6 = poseFactory.of(129.75, 93.75, 0);
-    private final Pose point7 = poseFactory.of(122.75, 93.75, 0);
-    private final Pose point8Start = poseFactory.of(122.75, 93.75, 0);
-    private final Pose point8 = poseFactory.of(82.75, 19.75, 90);
-    private final Pose point8Control1 = poseFactory.of(124.75, 17.75, 0);
-    private final Pose point9 = poseFactory.of(94.75, 16.75, -90);
-    private final Pose point10Start = poseFactory.of(94.75, 16.75, -90);
-    private final Pose point10 = poseFactory.of(94.75, 10.75, -90);
-    private final Pose point11Start = poseFactory.of(94.75, 10.75, -90);
-    private final Pose point11 = poseFactory.of(94.75, 19.75, -90);
-    private final Pose point12Start = poseFactory.of(94.75, 19.75, 0);
-    private final Pose point12 = poseFactory.of(82.75, 19.75, 90);
-    private final Pose point13 = poseFactory.of(132.75, 21.75, 90);
+    private final Pose start = poseFactory.of(82.75, 130.5, -90);
+    private final Pose goUpShoot = poseFactory.of(82.75, 123.75, -90);
+    private final Pose goToPollenLineStart = poseFactory.of(82.75, 123.75, -90);
+    private final Pose goToPollenLine = poseFactory.of(113.75, 133.25, 0);
+    private final Pose goToPollenLineControl1 = poseFactory.of(109.0881, 113.7891, 0);
+    private final Pose grabPollenStart = poseFactory.of(113.75, 133.25, 0);
+    private final Pose grabPollen = poseFactory.of(131.5, 133.25, 0);
+    private final Pose goUpShootpt2Start = poseFactory.of(131.5, 133.25, 0);
+    private final Pose goUpShootpt2 = poseFactory.of(82.75, 123.75, -90);
+    private final Pose goUpShootpt2Control1 = poseFactory.of(92.1399, 108.3395, 0);
+    private final Pose goToFlowerStart = poseFactory.of(82.75, 123.75, -90);
+    private final Pose goToFlower = poseFactory.of(122.75, 93.75, 0);
+    private final Pose grabFlower = poseFactory.of(131.5, 93.75, 0);
+    private final Pose backupFromFlower = poseFactory.of(122.75, 93.75, 0);
+    private final Pose moveDownandShootStart = poseFactory.of(122.75, 93.75, 0);
+    private final Pose moveDownandShoot = poseFactory.of(82.75, 16.75, 90);
+    private final Pose moveDownandShootControl1 = poseFactory.of(124.75, 17.75, 0);
+    private final Pose moveToFlower = poseFactory.of(94.75, 16.75, -90);
+    private final Pose collectFlowerStart = poseFactory.of(94.75, 16.75, -90);
+    private final Pose collectFlower = poseFactory.of(94.75, 10.5, -90);
+    private final Pose moveOutOfFlowerStart = poseFactory.of(94.75, 10.5, -90);
+    private final Pose moveOutOfFlower = poseFactory.of(94.75, 19.75, -90);
+    private final Pose shootStart = poseFactory.of(94.75, 19.75, 0);
+    private final Pose shoot = poseFactory.of(82.75, 16.75, 90);
+    private final Pose park = poseFactory.of(132.75, 21.75, 90);
+
+    private Command shootProcess() {
+        return sequential (
+                // Shooting
+                instant(() -> {
+                    // Shooting motors should automatically be on
+                    stopper.setPosition(ServoPosOpen);
+                }),
+                waitMs(1500),
+                // Stop shooting
+                instant(() -> {
+                    flyWheel.setPower(1);
+                    midIntake.setPower(0);
+                    mainIntake.setPower(0);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command revUp() {
+        return sequential (
+                instant(() -> {
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloFirst);
+                    waitMs(500);
+                    //       TODO this has been commented out forever, do we need this?    flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command revUp3() {
+        return sequential (
+                instant(() -> {
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloThird);
+                    //       TODO this has been commented out forever, do we need this? flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command revUp2() {
+        return sequential (
+                instant(() -> {
+                    flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                    mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                    flyWheel.setPower(1.0);
+                    flyWheel.setVelocity(LanchVeloSecond);
+                    waitMs(500);
+                    //       flyWheel.setPower(flyWheelPower);
+                    midIntake.setPower(1);
+                    mainIntake.setPower(1);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command intakeOn() {
+        return sequential (
+                instant(() -> {
+                    midIntake.setPower(1.0);
+                    mainIntake.setPower(1.0);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+
+    private Command intakeOff() {
+        return sequential (
+                instant(() -> {
+                    midIntake.setPower(0);
+                    mainIntake.setPower(0);
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
+    private Command raiseFlowerBar() {
+        return sequential(
+                instant(() -> {
+                    flowerBarRight.setPosition(ServoUpRight);
+                    flowerBarLeft.setPosition(ServoUpLeft);
+                })
+        );
+    }
+
+    private Command lowerFlowerBar() {
+        return sequential (
+                instant(() -> {
+                    flowerBarRight.setPosition(ServoDownRight);
+                    flowerBarLeft.setPosition(ServoDownLeft);
+                })
+        );
+    }
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                revUp(),
+                raiseFlowerBar(),
                 follow(follower, goUpShoot()),
-                follow(follower, path2()),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5()),
-                follow(follower, path6()),
-                follow(follower, path7()),
-                follow(follower, path8()),
-                follow(follower, path9()),
-                follow(follower, path10()),
-                follow(follower, path11()),
-                follow(follower, path12()),
-                follow(follower, path13())
+                waitMs(1000),
+                shootProcess(),
+
+                follow(follower, goToPollenLine()),
+                intakeOn(),
+                revUp2(),
+
+                follow(follower, grabPollen()),
+                revUp2(),
+                waitMs(1000),
+                intakeOff(),
+
+                follow(follower, goUpShootpt2()),
+                waitMs(1000),
+                shootProcess(),
+
+                follow(follower, goToFlower()),
+                lowerFlowerBar(),
+                intakeOn(),
+
+                follow(follower, grabFlower()),
+                waitMs(1000),
+
+                follow(follower, backupFromFlower()),
+                intakeOff(),
+                raiseFlowerBar(),
+
+                revUp2(),
+                follow(follower, moveDownandShoot()),
+                waitMs(1000),
+                shootProcess(),
+
+                follow(follower, moveToFlower()),
+                intakeOn(),
+                lowerFlowerBar(),
+
+                follow(follower, collectFlower()),
+                waitMs(1000),
+
+                follow(follower, moveOutOfFlower()),
+                intakeOff(),
+                raiseFlowerBar(),
+                revUp2(),
+
+                follow(follower, shoot()),
+                waitMs(1000),
+                shootProcess(),
+                lowerFlowerBar(),
+
+                follow(follower, park())
         );
     }
 
@@ -74,6 +246,19 @@ public class BlueSideAuto extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
+
+        follower = Constants.create(hardwareMap);
+        flyWheel = hardwareMap.get(DcMotorEx.class, "flyWheel");
+        midIntake = hardwareMap.get(DcMotorEx.class, "midIntake");
+        mainIntake = hardwareMap.get(DcMotorEx.class, "mainIntake");
+        stopper = hardwareMap.get(Servo.class, "stopper");
+        flowerBarRight = hardwareMap.get(Servo.class, "flowerBarRight");
+        flowerBarLeft = hardwareMap.get(Servo.class, "flowerBarLeft");
+
+        // Set motor zero-power behavior
+        flyWheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        midIntake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        mainIntake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         waitForStart();
         schedule(autoRoutine());
@@ -99,51 +284,51 @@ public class BlueSideAuto extends LinearOpMode {
         return Paths.line(start, goUpShoot).linear(start, goUpShoot);
     }
 
-    public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+    public Path goToPollenLine() {
+        return Paths.curve(goToPollenLineStart, goToPollenLineControl1, goToPollenLine).linear(goToPollenLineStart, goToPollenLine);
     }
 
-    public Path path3() {
-        return Paths.line(point2, point3).tangent();
+    public Path grabPollen() {
+        return Paths.line(grabPollenStart, grabPollen).linear(grabPollenStart, grabPollen);
     }
 
-    public Path path4() {
-        return Paths.line(point4Start, point4).linear(point4Start, point4);
+    public Path goUpShootpt2() {
+        return Paths.curve(goUpShootpt2Start, goUpShootpt2Control1, goUpShootpt2).linear(goUpShootpt2Start, goUpShootpt2);
     }
 
-    public Path path5() {
-        return Paths.line(point5Start, point5).linear(point5Start, point5);
+    public Path goToFlower() {
+        return Paths.line(goToFlowerStart, goToFlower).linear(goToFlowerStart, goToFlower);
     }
 
-    public Path path6() {
-        return Paths.line(point5, point6).tangent();
+    public Path grabFlower() {
+        return Paths.line(goToFlower, grabFlower).tangent();
     }
 
-    public Path path7() {
-        return Paths.line(point6, point7).constant(point7);
+    public Path backupFromFlower() {
+        return Paths.line(grabFlower, backupFromFlower).constant(backupFromFlower);
     }
 
-    public Path path8() {
-        return Paths.curve(point8Start, point8Control1, point8).linear(point8Start, point8);
+    public Path moveDownandShoot() {
+        return Paths.curve(moveDownandShootStart, moveDownandShootControl1, moveDownandShoot).linear(moveDownandShootStart, moveDownandShoot);
     }
 
-    public Path path9() {
-        return Paths.line(point8, point9).constant(point9);
+    public Path moveToFlower() {
+        return Paths.line(moveDownandShoot, moveToFlower).constant(moveToFlower);
     }
 
-    public Path path10() {
-        return Paths.line(point10Start, point10).linear(point10Start, point10);
+    public Path collectFlower() {
+        return Paths.line(collectFlowerStart, collectFlower).linear(collectFlowerStart, collectFlower);
     }
 
-    public Path path11() {
-        return Paths.line(point11Start, point11).linear(point11Start, point11);
+    public Path moveOutOfFlower() {
+        return Paths.line(moveOutOfFlowerStart, moveOutOfFlower).linear(moveOutOfFlowerStart, moveOutOfFlower);
     }
 
-    public Path path12() {
-        return Paths.line(point12Start, point12).linear(point12Start, point12);
+    public Path shoot() {
+        return Paths.line(shootStart, shoot).linear(shootStart, shoot);
     }
 
-    public Path path13() {
-        return Paths.line(point12, point13).constant(point13);
+    public Path park() {
+        return Paths.line(shoot, park).constant(park);
     }
 }
