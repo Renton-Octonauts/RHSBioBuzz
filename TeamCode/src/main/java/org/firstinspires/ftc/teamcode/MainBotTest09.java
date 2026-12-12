@@ -58,7 +58,7 @@ public class MainBotTest09 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private final Pose startPos = poseFactory.of(132.75, 21.75, 90);
+    private final Pose startPos = poseFactory.of(138, 20, 90);
 
     // Start of pathing
 
@@ -209,7 +209,7 @@ public class MainBotTest09 extends LinearOpMode {
 
         boolean ServoOpen = false;
         boolean barUp = true;
-        double ServoPosClosed = 0.4; // TODO: Change this to not be against wheel
+        double ServoPosClosed = 0.5; // Don't use 0.4
         double ServoPosOpen = 0;
         int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
@@ -396,22 +396,20 @@ public class MainBotTest09 extends LinearOpMode {
                 if (ServoOpen) {
                     stopper.setPosition(ServoPosOpen);
                 }
-                if (!ServoOpen){
+                if (!ServoOpen) {
                     stopper.setPosition(ServoPosClosed);
                 }
 
+
+                telemetry.addData("Servo Position", stopper.getPosition());
+                if (stopper.getPosition() == ServoPosClosed) {
+                    telemetry.addLine("The Stopper is closed");
+                } else {
+                    telemetry.addLine("The Stopper is Open");
+                }
+
+                telemetry.update();
             }
-
-
-
-            telemetry.addData("Servo Position", stopper.getPosition());
-            if (stopper.getPosition() == ServoPosClosed) {
-                telemetry.addLine("The Stopper is closed");
-            } else {
-                telemetry.addLine("The Stopper is Open");
-            }
-
-            telemetry.update();
         }
     }
 }

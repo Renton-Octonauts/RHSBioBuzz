@@ -35,8 +35,26 @@ public class RedSideAutoV5 extends LinearOpMode {
     private Servo flowerBarRight;
     private Servo flowerBarLeft;
 
-    final double ServoPosClosed = 0.4;
+
+    final double ServoPosClosed = 0.5; // Don't use 0.4
     final double ServoPosOpen = 0;
+
+    boolean ServoOpen = false;
+    boolean barUp = true;
+    int LanchVeloMin = 1000;
+    int StrongMotorPower = 1;
+    double MidMotorPower = 0.8;
+    int WeakMotorPower = 0;
+
+    // The Flower bars up and down positions on both servos have to add up to 1 on both sides
+    // If this dosent happen then the servos will lowk snap so dont let that happen
+    // The lower the left number the further up the bar is
+    // The higher the left number
+
+    double servoDownLeft = 0.68;
+    double servoDownRight = 0.32;
+    double servoUpLeft = 0.15;
+    double servoUpRight = 0.85;
 
     final double Servo = 0; // TODO Values for bar
     final double ServoUpRight = 0.85;
@@ -44,9 +62,9 @@ public class RedSideAutoV5 extends LinearOpMode {
     final double ServoDownLeft = 0.66;
     final double ServoDownRight = 0.34;
 
-    final int LanchVeloFirst = 1380; // This is the velocity of which you want the balls to shoot at
-    final int LanchVeloSecond = 1260; // This is the velocity of which you want the balls to shoot at
-    final int LanchVeloThird = 1260;
+    final int LanchVeloFirst = 1200; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloSecond = 1200; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloThird = 1200;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -55,7 +73,7 @@ public class RedSideAutoV5 extends LinearOpMode {
     private final Pose gotopollenlineStart = poseFactory.of(58.75, 19.75, 90);
     private final Pose gotopollenline = poseFactory.of(22.75, 7.75, 180);
     private final Pose gotopollenlineControl1 = poseFactory.of(39.7109, 22.8052, 0);
-    private final Pose grabPollen = poseFactory.of(9, 7.75, -180); // Ramming wall issues, fix from here
+    private final Pose grabPollen = poseFactory.of(9.6, 8, -180); // Ramming wall issues, fix from here
     private final Pose goupandshootStart = poseFactory.of(9, 7.75, -180); // Ramming wall issues, fix from here
     private final Pose goupandshoot = poseFactory.of(58.75, 19.75, 90);
     private final Pose gotoFlowerStart = poseFactory.of(58.75, 19.75, 90);
@@ -69,29 +87,47 @@ public class RedSideAutoV5 extends LinearOpMode {
     private final Pose moveUpControl1 = poseFactory.of(29.75, 69.75, 0);
     private final Pose snapToHiveandShootStart = poseFactory.of(25.75, 102.75, 0);
     private final Pose snapToHiveandShoot = poseFactory.of(57.75, 123.75, -90);
-    private final Pose rotateandMovetoFlower = poseFactory.of(46.75, 123.75, 90);
-    private final Pose grabFlower_2 = poseFactory.of(46.75, 131.5, 90);
+    private final Pose rotateandMovetoFlower = poseFactory.of(46.75, 122, 90);
+    private final Pose grabFlower_2 = poseFactory.of(46.2, 127.2, 90);
     private final Pose moveAwayFromFlower = poseFactory.of(46.75, 120.75, 90);
     private final Pose snaptoHiveandShootpt2Start = poseFactory.of(46.75, 120.75, 0);
     private final Pose snaptoHiveandShootpt2 = poseFactory.of(57.75, 123.75, -90);
     private final Pose parkStart = poseFactory.of(57.75, 123.75, -90);
-    private final Pose park = poseFactory.of(9.75, 121.75, -90);
+    private final Pose park = poseFactory.of(8, 121.75, -90);
 
+    private Command closeStopper() {
+        return sequential (
+                instant(() -> {
+                    stopper.setPosition(ServoPosClosed);
+                })
+        );
+    }
 
     private Command shootProcess() {
         return sequential (
                 // Shooting
+                // Shooting motors should automatically be on
+
                 instant(() -> {
-                    // Shooting motors should automatically be on
-                    stopper.setPosition(ServoPosOpen);
-                }),
-                waitMs(1500),
-                // Stop shooting
-                instant(() -> {
-                    flyWheel.setPower(1);
-                    midIntake.setPower(0);
-                    mainIntake.setPower(0);
-                    stopper.setPosition(ServoPosClosed);
+                    while (ServoOpen != true) {
+                        flyWheel.setVelocity(LanchVeloMin);
+                        flyWheel.setDirection(DcMotorSimple.Direction.REVERSE);
+                        midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                        mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
+                        mainIntake.setPower(StrongMotorPower);
+                        ServoOpen = false;
+                        stopper.setPosition(ServoPosClosed);
+                        if (flyWheel.getVelocity() >= LanchVeloMin) {
+                            flyWheel.setVelocity(LanchVeloMin);
+                            midIntake.setPower(MidMotorPower);
+                            ServoOpen = true;
+                            stopper.setPosition(ServoPosOpen);
+                            telemetry.addLine("Shooting");
+                            waitMs(5000);
+                        }
+                    }
+                    ServoOpen = false;
+
                 })
         );
     }
@@ -104,7 +140,7 @@ public class RedSideAutoV5 extends LinearOpMode {
                     midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                     flyWheel.setPower(1.0);
                     flyWheel.setVelocity(LanchVeloFirst);
-                    waitMs(500);
+                    waitMs(1000);
                     //       TODO this has been commented out forever, do we need this?    flyWheel.setPower(flyWheelPower);
                     midIntake.setPower(1);
                     mainIntake.setPower(1);
@@ -186,57 +222,65 @@ public class RedSideAutoV5 extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                closeStopper(),
+                waitMs(500),
                 revUp(),
                 raiseFlowerBar(),
                 follow(follower, goUpShoot()),
                 waitMs(1000),
                 shootProcess(),
+                waitMs(2500),
+                closeStopper(),
 
                 follow(follower, gotopollenline()),
                 intakeOn(),
-                revUp2(),
+                revUp(),
 
                 follow(follower, grabPollen()),
-                revUp2(),
-                waitMs(1000),
+                revUp(),
+                waitMs(1200),
                 intakeOff(),
 
-                follow(follower, goupandshoot()), // Reassurance shot (shoot twice)
-                waitMs(1000),
-                shootProcess(),
+            //    follow(follower, goupandshoot()), // Reassurance shot (shoot twice)
+            //    waitMs(1000),
+            //    shootProcess(),
 
-                follow(follower, gotoFlower()),
-                lowerFlowerBar(),
-                intakeOn(),
+            //    follow(follower, gotoFlower()),
+            //    lowerFlowerBar(),
+            //    intakeOn(),
 
-                follow(follower, grabFlower()),
-                waitMs(1000),
-                follow(follower, backupFromFlower()),
-                intakeOff(),
-                raiseFlowerBar(),
+            //    follow(follower, grabFlower()),
+            //    waitMs(1000),
+            //    follow(follower, backupFromFlower()),
+            //    intakeOff(),
+            //    raiseFlowerBar(),
 
-                revUp2(),
+                revUp(),
                 follow(follower, moveUp()),
 
                 follow(follower, snapToHiveandShoot()),
                 waitMs(1000),
                 shootProcess(),
+                lowerFlowerBar(),
+                waitMs(3000),
+                closeStopper(),
 
                 follow(follower, rotateandMovetoFlower()),
-                lowerFlowerBar(),
                 intakeOn(),
 
                 follow(follower, grabFlower_2()),
-                waitMs(1000),
+                waitMs(1500),
                 follow(follower, moveAwayFromFlower()),
                 intakeOff(),
-                raiseFlowerBar(),
 
                 revUp2(),
                 follow(follower, snaptoHiveandShootpt2()),
                 waitMs(1000),
                 shootProcess(),
-                lowerFlowerBar(),
+                waitMs(3000),
+                closeStopper(),
+                raiseFlowerBar(),
+               // lowerFlowerBar(),
 
                 follow(follower, park())
         );

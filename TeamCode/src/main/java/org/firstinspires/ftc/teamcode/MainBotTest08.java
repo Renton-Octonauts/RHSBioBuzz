@@ -58,7 +58,7 @@ public class MainBotTest08 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private final Pose startPos = poseFactory.of(7.9, 123, 270);
+    private Pose startPos = poseFactory.of(7.9, 123, 270);
 
     // Start of pathing
 
@@ -209,7 +209,7 @@ public class MainBotTest08 extends LinearOpMode {
 
         boolean ServoOpen = false;
         boolean barUp = true;
-        double ServoPosClosed = 0.4; // TODO: Change this to not be against wheel, og 0.4
+        double ServoPosClosed = 0.5; // Don't use 0.4
         double ServoPosOpen = 0; // og 0
         int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
@@ -275,6 +275,7 @@ public class MainBotTest08 extends LinearOpMode {
         if (opModeIsActive()) {
             flowerBarLeft.setPosition(servoUpLeft);
             flowerBarRight.setPosition(servoUpRight);
+            stopper.setPosition(ServoPosClosed);
 
             while (opModeIsActive()) {
 
@@ -393,6 +394,10 @@ public class MainBotTest08 extends LinearOpMode {
                         flowerBarLeft.setPosition(servoUpLeft);
                         flowerBarRight.setPosition(servoUpRight);
                     }
+
+                if (gamepad1.y) {
+                    startPos = new Pose(70, 70, 0); // Make it in the middle of the hive and face blue position to reset Pedro pathing
+                }
 
                 if (ServoOpen == true) {
                     stopper.setPosition(ServoPosOpen);
