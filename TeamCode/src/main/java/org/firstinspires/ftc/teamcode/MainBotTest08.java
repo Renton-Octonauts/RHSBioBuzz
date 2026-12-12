@@ -24,7 +24,6 @@ public class MainBotTest08 extends LinearOpMode {
 
     // Auto Follower
     private Follower follower;
-
     // Wheel Motors
     private DcMotor frontLeft;
     private DcMotor backLeft;
@@ -199,6 +198,12 @@ public class MainBotTest08 extends LinearOpMode {
         }
     }
 
+   //     if void recalibrateOdom() {
+//
+
+
+  //  }
+
     @Override
 
     public void runOpMode() {
@@ -211,7 +216,7 @@ public class MainBotTest08 extends LinearOpMode {
         boolean barUp = true;
         double ServoPosClosed = 0.5; // Don't use 0.4
         double ServoPosOpen = 0; // og 0
-        int LanchVeloMin = 1130;
+        int LanchVeloMin = 1100;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
         int WeakMotorPower = 0;

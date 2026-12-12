@@ -33,12 +33,14 @@ public class ServoTest extends LinearOpMode {
 
                     //raise bar
                     flowerBarRight.setPosition(0.8);
+                    flowerBarLeft.setPosition(0.8);
                 }
                 if (gamepad1.b) {
                     stopper.setPosition(0.5);
 
                     //lower bar
                     flowerBarRight.setPosition(0);
+                    flowerBarLeft.setPosition(0);
 
                 }
                 telemetry.update();

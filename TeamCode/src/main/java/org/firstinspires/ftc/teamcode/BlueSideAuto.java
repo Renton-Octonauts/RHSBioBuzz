@@ -39,7 +39,7 @@ public class BlueSideAuto extends LinearOpMode {
 
     boolean ServoOpen = false;
     boolean barUp = true;
-    int LanchVeloMin = 1000;
+    int LanchVeloMin = 1000; // DONT CHANGE JUST REPLACE BATTERY
     int StrongMotorPower = 1;
     double MidMotorPower = 0.8;
     int WeakMotorPower = 0;
@@ -86,7 +86,7 @@ public class BlueSideAuto extends LinearOpMode {
     private final Pose moveDownandShootControl1 = poseFactory.of(124.75, 17.75, 0);
     private final Pose moveToFlower = poseFactory.of(94.75, 16.75, -90);
     private final Pose collectFlowerStart = poseFactory.of(94.75, 16.75, -90);
-    private final Pose collectFlower = poseFactory.of(94.75, 10.5, -90);
+    private final Pose collectFlower = poseFactory.of(94.75, 12.5, -90);
     private final Pose moveOutOfFlowerStart = poseFactory.of(94.75, 10.5, -90);
     private final Pose moveOutOfFlower = poseFactory.of(94.75, 19.75, -90);
     private final Pose shootStart = poseFactory.of(94.75, 19.75, 0);
@@ -273,7 +273,7 @@ public class BlueSideAuto extends LinearOpMode {
                 follow(follower, shoot()),
                 waitMs(1000),
                 shootProcess(),
-                waitMs(3000),
+                waitMs(2500),
                 closeStopper(),
                 raiseFlowerBar(),
 
