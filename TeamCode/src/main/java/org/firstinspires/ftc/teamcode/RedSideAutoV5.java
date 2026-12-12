@@ -189,8 +189,8 @@ public class RedSideAutoV5 extends LinearOpMode {
                 revUp(),
                 raiseFlowerBar(),
                 follow(follower, goUpShoot()),
-                shootProcess(),
                 waitMs(1000),
+                shootProcess(),
 
                 follow(follower, gotopollenline()),
                 intakeOn(),
@@ -201,9 +201,8 @@ public class RedSideAutoV5 extends LinearOpMode {
                 waitMs(1000),
 
                 follow(follower, goupandshoot()),
-                shootProcess(),
-                intakeOn(),
                 waitMs(1000),
+                shootProcess(),
 
                 follow(follower, gotoFlower()),
                 lowerFlowerBar(),
@@ -218,8 +217,8 @@ public class RedSideAutoV5 extends LinearOpMode {
                 follow(follower, moveUp()),
 
                 follow(follower, snapToHiveandShoot()),
-                shootProcess(),
                 waitMs(1000),
+                shootProcess(),
 
                 follow(follower, rotateandMovetoFlower()),
                 follow(follower, grabFlower_2()),
@@ -236,6 +235,7 @@ public class RedSideAutoV5 extends LinearOpMode {
         follower.setPose(start);
         follower.update();
 
+        follower = Constants.create(hardwareMap);
         flyWheel = hardwareMap.get(DcMotorEx.class, "flyWheel");
         midIntake = hardwareMap.get(DcMotorEx.class, "midIntake");
         mainIntake = hardwareMap.get(DcMotorEx.class, "mainIntake");
