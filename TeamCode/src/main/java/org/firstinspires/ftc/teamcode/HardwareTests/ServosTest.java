@@ -1,14 +1,10 @@
-package org.firstinspires.ftc.teamcode;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
+package org.firstinspires.ftc.teamcode.HardwareTests;
 import com.qualcomm.robotcore.hardware.Servo;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp (name = "Servo Test", group = "Linear OpMode")
-public class ServoTest extends LinearOpMode {
+@TeleOp (name = "Servos Test", group = "Linear OpMode")
+public class ServosTest extends LinearOpMode {
     private Servo stopper;
     private Servo flowerBarLeft;
     private Servo flowerBarRight;

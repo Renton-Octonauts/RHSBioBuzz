@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.MainBot;
 
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -19,12 +19,11 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 // Height Without flower bar 16 inch
 // width 16.5 inch
 
-@TeleOp (name = "MainBotTest10 No Auto blue", group = "Linear OpMode")
-public class MainBotTest11 extends LinearOpMode {
+@TeleOp (name = "MainBotTest08 Red", group = "Linear OpMode")
+public class MainBotTest08 extends LinearOpMode {
 
     // Auto Follower
     private Follower follower;
-
     // Wheel Motors
     private DcMotor frontLeft;
     private DcMotor backLeft;
@@ -58,7 +57,7 @@ public class MainBotTest11 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private final Pose startPos = poseFactory.of(138, 20, 90); // Change this to no auto blue
+    private Pose startPos = poseFactory.of(7.9, 123, 270);
 
     // Start of pathing
 
@@ -199,6 +198,11 @@ public class MainBotTest11 extends LinearOpMode {
         }
     }
 
+   //     if void recalibrateOdom() {
+//
+
+
+  //  }
 
     @Override
 
@@ -211,8 +215,8 @@ public class MainBotTest11 extends LinearOpMode {
         boolean ServoOpen = false;
         boolean barUp = true;
         double ServoPosClosed = 0.5; // Don't use 0.4
-        double ServoPosOpen = 0;
-        int LanchVeloMin = 1130;
+        double ServoPosOpen = 0; // og 0
+        int LanchVeloMin = 1100;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
         int WeakMotorPower = 0;
@@ -276,6 +280,7 @@ public class MainBotTest11 extends LinearOpMode {
         if (opModeIsActive()) {
             flowerBarLeft.setPosition(servoUpLeft);
             flowerBarRight.setPosition(servoUpRight);
+            stopper.setPosition(ServoPosClosed);
 
             while (opModeIsActive()) {
 
@@ -289,6 +294,7 @@ public class MainBotTest11 extends LinearOpMode {
                 telemetry.addLine("Test TeleOp Snap 01");
                 telemetry.addData("Bot is under the Hive", underHiveCheck());
                 telemetry.addData("Bot is beside the Hive", besideHiveCheck());
+                telemetry.update();
 
                 midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                 mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -384,22 +390,29 @@ public class MainBotTest11 extends LinearOpMode {
                 }
 
                 if (gamepad1.a) {
-                    flowerBarLeft.setPosition(servoDownLeft);
-                    flowerBarRight.setPosition(servoDownRight);
+                        flowerBarLeft.setPosition(servoDownLeft);
+                        flowerBarRight.setPosition(servoDownRight);
 
+                    }
+
+                    if (gamepad1.b) {
+                        flowerBarLeft.setPosition(servoUpLeft);
+                        flowerBarRight.setPosition(servoUpRight);
+                    }
+
+                if (gamepad1.y) {
+                    startPos = new Pose(70, 70, 0); // Make it in the middle of the hive and face blue position to reset Pedro pathing
                 }
 
-                if (gamepad1.b) {
-                    flowerBarLeft.setPosition(servoUpLeft);
-                    flowerBarRight.setPosition(servoUpRight);
-                }
-
-                if (ServoOpen) {
+                if (ServoOpen == true) {
                     stopper.setPosition(ServoPosOpen);
                 }
-                if (!ServoOpen) {
+                if (ServoOpen == false){
                     stopper.setPosition(ServoPosClosed);
                 }
+
+                }
+
 
 
                 telemetry.addData("Servo Position", stopper.getPosition());
@@ -413,4 +426,3 @@ public class MainBotTest11 extends LinearOpMode {
             }
         }
     }
-}

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.MainBot;
 
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -19,11 +19,12 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 // Height Without flower bar 16 inch
 // width 16.5 inch
 
-@TeleOp (name = "MainBotTest08 Red", group = "Linear OpMode")
-public class MainBotTest08 extends LinearOpMode {
+@TeleOp (name = "MainBotTest10 No Auto red", group = "Linear OpMode")
+public class MainBotTest10 extends LinearOpMode {
 
     // Auto Follower
     private Follower follower;
+
     // Wheel Motors
     private DcMotor frontLeft;
     private DcMotor backLeft;
@@ -57,7 +58,7 @@ public class MainBotTest08 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private Pose startPos = poseFactory.of(7.9, 123, 270);
+    private final Pose startPos = poseFactory.of(7, 112, 270); // Change this to no auto red
 
     // Start of pathing
 
@@ -198,12 +199,6 @@ public class MainBotTest08 extends LinearOpMode {
         }
     }
 
-   //     if void recalibrateOdom() {
-//
-
-
-  //  }
-
     @Override
 
     public void runOpMode() {
@@ -215,8 +210,8 @@ public class MainBotTest08 extends LinearOpMode {
         boolean ServoOpen = false;
         boolean barUp = true;
         double ServoPosClosed = 0.5; // Don't use 0.4
-        double ServoPosOpen = 0; // og 0
-        int LanchVeloMin = 1100;
+        double ServoPosOpen = 0;
+        int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
         int WeakMotorPower = 0;
@@ -280,7 +275,6 @@ public class MainBotTest08 extends LinearOpMode {
         if (opModeIsActive()) {
             flowerBarLeft.setPosition(servoUpLeft);
             flowerBarRight.setPosition(servoUpRight);
-            stopper.setPosition(ServoPosClosed);
 
             while (opModeIsActive()) {
 
@@ -294,7 +288,6 @@ public class MainBotTest08 extends LinearOpMode {
                 telemetry.addLine("Test TeleOp Snap 01");
                 telemetry.addData("Bot is under the Hive", underHiveCheck());
                 telemetry.addData("Bot is beside the Hive", besideHiveCheck());
-                telemetry.update();
 
                 midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                 mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -390,29 +383,22 @@ public class MainBotTest08 extends LinearOpMode {
                 }
 
                 if (gamepad1.a) {
-                        flowerBarLeft.setPosition(servoDownLeft);
-                        flowerBarRight.setPosition(servoDownRight);
+                    flowerBarLeft.setPosition(servoDownLeft);
+                    flowerBarRight.setPosition(servoDownRight);
 
-                    }
-
-                    if (gamepad1.b) {
-                        flowerBarLeft.setPosition(servoUpLeft);
-                        flowerBarRight.setPosition(servoUpRight);
-                    }
-
-                if (gamepad1.y) {
-                    startPos = new Pose(70, 70, 0); // Make it in the middle of the hive and face blue position to reset Pedro pathing
                 }
 
-                if (ServoOpen == true) {
+                if (gamepad1.b) {
+                    flowerBarLeft.setPosition(servoUpLeft);
+                    flowerBarRight.setPosition(servoUpRight);
+                }
+
+                if (ServoOpen) {
                     stopper.setPosition(ServoPosOpen);
                 }
-                if (ServoOpen == false){
+                if (!ServoOpen) {
                     stopper.setPosition(ServoPosClosed);
                 }
-
-                }
-
 
 
                 telemetry.addData("Servo Position", stopper.getPosition());
@@ -426,3 +412,4 @@ public class MainBotTest08 extends LinearOpMode {
             }
         }
     }
+}

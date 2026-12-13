@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Autonomous;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -26,12 +25,9 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 // Cool Example https://github.com/BeepBot99/CodeBloodedDecodeV2/blob/master/src/main/java/org/firstinspires/ftc/teamcode/opmodes/autos/BlueClose15Full.java
 
-@Autonomous(name = "Red Alliance Pollen Line Auto, Faces Hive V3", group = "Autonomous")
-public class RedPollenLineAutoV3 extends LinearOpMode {
+@Autonomous(name = "Red Alliance Pollen Line Auto, Faces Hive V2", group = "Autonomous")
+public class RedPollenLineAutoV2 extends LinearOpMode {
 
-// Sorry if its not like youre coding style but I added some subtle changes (Changing from using power for flywheel to velocity, Adding the Flower bar variables, and changing some of the pathing)
-// - Love, Mady
-  
     private Follower follower;
     private DcMotorEx flyWheel;
     private DcMotorEx midIntake;
@@ -49,9 +45,8 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
     final double ServoDownLeft = 0.68;
     final double ServoDownRight = 0.32;
 
-    final int LanchVeloFirst = 1575; // This is the velocity of which you want the balls to shoot at
-    final int LanchVeloSecond = 1550; // This is the velocity of which you want the balls to shoot at
-    final int LanchVeloThird = 1550;
+    final int LanchVeloFirst = 1700; // This is the velocity of which you want the balls to shoot at
+    final int LanchVeloSecond = 1900; // This is the velocity of which you want the balls to shoot at
 
     final double flyWheelPower = -0.88; // Perfect, don't change
 
@@ -71,9 +66,9 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
     private final Pose moveToOtherSideAndShootControl1 = poseFactory.of(56.858, 46.7501, 0);
     private final Pose moveToOtherSideAndShootControl2 = poseFactory.of(5, 114, 0);
     private final Pose moveToOtherSideAndShootSegment1Start = poseFactory.of(57.5, 114, 180);
-    private final Pose moveToOtherSideAndShootSegment1End = poseFactory.of(57.5, 118, 270);
+    private final Pose moveToOtherSideAndShootSegment1End = poseFactory.of(57.5, 114, 270);
     private final Pose moveToOtherSideAndShootSegment2Start = poseFactory.of(57.5, 114, 270);
-    private final Pose moveToOtherSideAndShootSegment2End = poseFactory.of(57.5, 118, 270);
+    private final Pose moveToOtherSideAndShootSegment2End = poseFactory.of(57.5, 114, 270);
     private final Pose collectFlower = poseFactory.of(46.6, 130.5, 90);
     private final Pose collectFlowerControl1 = poseFactory.of(46.6, 114, 0);
     private final Pose collectFlowerSegment1Start = poseFactory.of(46.6, 130.5, 270);
@@ -83,41 +78,40 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
     private final Pose walkUpAndShoot_2 = poseFactory.of(57.5, 114, 270);
     private final Pose walkUpAndShoot_2Control1 = poseFactory.of(46.6, 114, 0);
     private final Pose walkUpAndShoot_2Segment1Start = poseFactory.of(57.5, 114, 90);
-    private final Pose walkUpAndShoot_2Segment1End = poseFactory.of(57.5, 150, 90); // Changed from 114
+    private final Pose walkUpAndShoot_2Segment1End = poseFactory.of(57.5, 114, 90);
     private final Pose walkUpAndShoot_2Segment2Start = poseFactory.of(57.5, 114, 90);
-    private final Pose walkUpAndShoot_2Segment2End = poseFactory.of(57.5, 150, 270); // Changed from 114
+    private final Pose walkUpAndShoot_2Segment2End = poseFactory.of(57.5, 110, 270);
     private final Pose park = poseFactory.of(7.9, 123, 270);
     private final Pose parkControl1 = poseFactory.of(35.3822, 129.3828, 0);
 
     // Autonomous routine, EDIT HERE!, TODO add raising and lowering of flower extraction bar
     public Command autoRoutine() {
         return sequential(
-                revUp(),
-                raiseFlowerBar(),
-                follow(follower, walkUpAndShoot()),
-                waitMs(3500),
-                shootProcess(),
-                follow(follower, moveToPollen()),
-                intakeOn(),
-                revUp2(),
-                follow(follower, collectPollen()),
-                waitMs(500),
-                revUp2(),
-                follow(follower, moveToOtherSideAndShoot()),
-                waitMs(2000),
-                shootProcess(),
-                lowerFlowerBar(),
-                intakeOn(),
-                follow(follower, collectFlower()),
-                waitMs(1000),
-                revUp3(),
-                waitMs(1000),
-                follow(follower, walkUpAndShoot_2()),
-                revUp3(),
-                waitMs(2000),
-                shootProcess(),
-                raiseFlowerBar(),
-                follow(follower, park())
+            revUp(),
+            raiseFlowerBar(),
+            follow(follower, walkUpAndShoot()),
+            waitMs(3000),
+            shootProcess(),
+            follow(follower, moveToPollen()),
+            intakeOn(),
+            revUp2(),
+            follow(follower, collectPollen()),
+            waitMs(500),
+            intakeOff(),
+            revUp2(),
+            follow(follower, moveToOtherSideAndShoot()),
+            shootProcess(),
+            lowerFlowerBar(),
+            intakeOn(),
+            follow(follower, collectFlower()),
+            waitMs(1000),
+            intakeOff(),
+            revUp3(),
+            waitMs(1000),
+            follow(follower, walkUpAndShoot_2()),
+            shootProcess(),
+            raiseFlowerBar(),
+            follow(follower, park())
         );
     }
 
@@ -136,7 +130,7 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
         flyWheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         midIntake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         mainIntake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
+      
         follower.setPose(redAlliancePollenLineFacingHive);
         follower.update();
 
@@ -213,7 +207,7 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
                     midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                     flyWheel.setPower(1.0);
                     flyWheel.setVelocity(LanchVeloFirst);
-                    //       flyWheel.setPower(flyWheelPower);
+             //       flyWheel.setPower(flyWheelPower);
                     midIntake.setPower(1);
                     mainIntake.setPower(1);
                     stopper.setPosition(ServoPosClosed);
@@ -228,7 +222,7 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
                     mainIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                     midIntake.setDirection(DcMotorSimple.Direction.REVERSE);
                     flyWheel.setPower(1.0);
-                    flyWheel.setVelocity(LanchVeloThird);
+                    flyWheel.setVelocity(LanchVeloFirst);
                     //       flyWheel.setPower(flyWheelPower);
                     midIntake.setPower(1);
                     mainIntake.setPower(1);
@@ -278,7 +272,7 @@ public class RedPollenLineAutoV3 extends LinearOpMode {
                 instant(() -> {
                     flowerBarRight.setPosition(ServoUpRight);
                     flowerBarLeft.setPosition(ServoUpLeft);
-                })
+               })
         );
     }
 
