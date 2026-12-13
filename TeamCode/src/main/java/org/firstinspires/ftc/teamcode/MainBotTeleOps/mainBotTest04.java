@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.MainBot;
+package org.firstinspires.ftc.teamcode.MainBotTeleOps;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;

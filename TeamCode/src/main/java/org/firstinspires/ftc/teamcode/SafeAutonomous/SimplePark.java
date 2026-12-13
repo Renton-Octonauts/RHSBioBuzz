@@ -23,11 +23,10 @@ public class SimplePark extends LinearOpMode {
         waitForStart();
 
 
-        while (opModeIsActive()) {
+        if (opModeIsActive()) {
             moveForward();
             sleep(100);
             stopMovement();
-            break;
         }
     }
 

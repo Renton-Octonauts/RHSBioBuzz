@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.MainBot;
+package org.firstinspires.ftc.teamcode.MainBotTeleOps;
 
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -19,8 +19,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 // Height Without flower bar 16 inch
 // width 16.5 inch
 
-@TeleOp (name = "MainBotTest10 No Auto red", group = "Linear OpMode")
-public class MainBotTest10 extends LinearOpMode {
+@TeleOp (name = "MainBotTest10 No Auto blue", group = "Linear OpMode")
+public class MainBotTest11 extends LinearOpMode {
 
     // Auto Follower
     private Follower follower;
@@ -58,7 +58,7 @@ public class MainBotTest10 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private final Pose startPos = poseFactory.of(7, 112, 270); // Change this to no auto red
+    private final Pose startPos = poseFactory.of(138, 20, 90); // Change this to no auto blue
 
     // Start of pathing
 
@@ -198,6 +198,7 @@ public class MainBotTest10 extends LinearOpMode {
             }
         }
     }
+
 
     @Override
 
