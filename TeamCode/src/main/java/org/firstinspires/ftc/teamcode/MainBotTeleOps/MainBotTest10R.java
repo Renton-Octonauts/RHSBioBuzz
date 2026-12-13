@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 // width 16.5 inch
 
 @TeleOp (name = "MainBotTest10 No Auto red", group = "Linear OpMode")
-public class MainBotTest10 extends LinearOpMode {
+public class MainBotTest10R extends LinearOpMode {
 
     // Auto Follower
     private Follower follower;
