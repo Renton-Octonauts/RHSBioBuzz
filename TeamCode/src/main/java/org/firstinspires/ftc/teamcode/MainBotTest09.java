@@ -58,7 +58,7 @@ public class MainBotTest09 extends LinearOpMode {
     private final Pose topLeftControl1Outside = poseFactory.of(20, 123, 270);
     private final Pose bluePosTopRight = poseFactory.of(82.75, 125, 270);
     private final Pose topRightControl1Outside = poseFactory.of(123, 123, 270); // TODO
-    private final Pose startPos = poseFactory.of(134, 20, 90);
+    private final Pose startPos = poseFactory.of(138, 20, 90);
 
     // Start of pathing
 
@@ -211,7 +211,7 @@ public class MainBotTest09 extends LinearOpMode {
         boolean barUp = true;
         double ServoPosClosed = 0.5; // Don't use 0.4
         double ServoPosOpen = 0;
-        int LanchVeloMin = 1200; // last 1130rpm 11:59 AM dec 12
+        int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
         int WeakMotorPower = 0;

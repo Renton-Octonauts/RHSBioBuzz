@@ -29,7 +29,6 @@ public class SimplePark extends LinearOpMode {
 
         while (opModeIsActive()) {
             moveForward();
-            sleep(100);
             stopMovement();
             break;
         }

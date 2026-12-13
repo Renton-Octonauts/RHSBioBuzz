@@ -212,7 +212,6 @@ public class MainBotTest11 extends LinearOpMode {
         boolean barUp = true;
         double ServoPosClosed = 0.5; // Don't use 0.4
         double ServoPosOpen = 0;
-        int LanchVeloMin = 1130;
         int StrongMotorPower = 1;
         double MidMotorPower = 0.8;
         int WeakMotorPower = 0;
